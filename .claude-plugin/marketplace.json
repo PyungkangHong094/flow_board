@@ -1,0 +1,19 @@
+{
+  "name": "pk",
+  "description": "pk 작전판 플러그인 마켓",
+  "owner": {
+    "name": "pk"
+  },
+  "plugins": [
+    {
+      "name": "pk",
+      "description": "board.json + pk.config.json으로 작전판·흐름판을 만들고 규격·공개 관문·화면 검사를 돌린다.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "pk"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "pk",
+  "version": "0.1.0",
+  "description": "작전판(현황판)과 흐름 그림을 프로젝트마다 손으로 짜지 않고, 데이터 파일(board.json)과 pk.config.json 하나로 만들고 검사하는 엔진·규칙 묶음. 플러그인은 엔진과 규칙, 데이터는 프로젝트에.",
+  "author": {
+    "name": "pk"
+  },
+  "keywords": [
+    "dashboard",
+    "board",
+    "작전판",
+    "mermaid",
+    "status"
+  ]
+}

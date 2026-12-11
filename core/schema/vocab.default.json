@@ -1,0 +1,35 @@
+{
+  "_note": "기본 낱말. 프로젝트의 pk.config.json 의 vocab 칸이 같은 키를 덮어쓴다.",
+  "states": {
+    "merged":   { "label": "본선에 합쳐짐", "look": "dark",   "score": 1.0 },
+    "verified": { "label": "실제로 확인함", "look": "dark",   "score": 0.8 },
+    "code":     { "label": "만들어 둠",     "look": "plain",  "score": 0.5 },
+    "schema":   { "label": "뼈대만",        "look": "lav",    "score": 0.15 },
+    "none":     { "label": "없음",          "look": "missing","score": 0 },
+    "na":       { "label": "해당 없음",     "look": "na" },
+    "unknown":  { "label": "미확인",        "look": "unknown","score": 0 },
+    "part":     { "label": "일부만",        "look": "cream",  "score": 0.3 },
+    "done":     { "label": "끝남",          "look": "plain" },
+    "now":      { "label": "지금 여기",     "look": "dark" },
+    "gate":     { "label": "결정·확인 필요","look": "gate" },
+    "todo":     { "label": "아직",          "look": "missing" }
+  },
+  "state_alias": { "partial": "part", "have": "code", "blocked": "gate", "wip": "now", "missing": "none" },
+  "stages": ["조사", "기획", "설계", "구현", "검증", "출시"],
+  "confidence": { "확인": "sure", "추정": "guess" },
+  "link_labels": { "slack.com": "슬랙", "github.com": "GitHub", "gitlab": "GitLab", "notion.so": "노션", "figma.com": "피그마", "atlassian.net": "지라" },
+  "diagram_roles": {
+    "merged": "dark", "verified": "dark", "done": "plain",
+    "code": "plain", "have": "plain",
+    "part": "cream", "partial": "cream",
+    "schema": "lav",
+    "none": "missing", "todo": "missing", "missing": "missing",
+    "gate": "gate",
+    "now": "dark",
+    "actor": "actor", "person": "actor", "user": "actor", "guest": "actor",
+    "ext": "ext", "external": "ext", "out": "ext", "sys": "ext",
+    "ai": "green", "auto": "green",
+    "human": "lav", "manual": "lav",
+    "guess": "guess"
+  }
+}

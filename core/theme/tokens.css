@@ -1,0 +1,59 @@
+/* pk 디자인 토큰 — 기본 테마 '종이 작전판'. pk.config.json 의 theme.tokens 로 값마다 덮어쓸 수 있다.
+ * 규칙: 색은 의미 하나에 하나.
+ *   상태 = 바탕색, 관문 = 붉은색(--gate), 강조(--now) = 한 판에 1~2곳
+ *   확인 = 실선(--line-sure), 추정 = 점선(--line-guess), 없음·아직 = 파선(--line-missing)
+ */
+:root {
+  /* 종이와 잉크 */
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --sub: #6f6f6f;
+  --faint: #b9b9b9;
+  --hair: #d9d9d9;
+
+  /* 면 */
+  --panel: #e9f1e6;        /* 판 바탕(스윔레인·중앙 상자): 연한 종이 초록 */
+  --panel-line: #9db39d;   /* 판 안 칸 구분 파선 */
+  --panel-sep: #cddccb;    /* 판 안 줄 구분 */
+  --cream: #f4ecd9;        /* 사람·역할(actor) */
+  --doc: #f2cf7c;          /* 문서·번호 꼬리표 */
+  --lav: #e0dcf3;          /* 데이터 구조만 / 사람 층 */
+  --note: #fffdf5;         /* 연결 쪽지 */
+  --gate: #c9504c;         /* 관문(결정·확인 필요). 다른 뜻으로 쓰지 않는다 */
+  --gate-soft: #fbeeed;
+  --gate-ink: #ffe3e1;
+  --live: #2e9e5b;         /* 실시간 점 하나에만 */
+
+  /* 상태 7단계 (state) — 바탕/글자 */
+  --st-merged-bg: #1a1a1a;   --st-merged-fg: #ffffff;
+  --st-verified-bg: #1a1a1a; --st-verified-fg: #ffffff;
+  --st-code-bg: #ffffff;     --st-code-fg: #1a1a1a;
+  --st-part-bg: #f4ecd9;     --st-part-fg: #1a1a1a;   /* 확장: 일부만 있음(백엔드 흐름의 partial) */
+  --st-schema-bg: #e0dcf3;   --st-schema-fg: #1a1a1a;
+  --st-none-bg: transparent; --st-none-fg: #8a8a8a;
+  --st-na-bg: transparent;   --st-na-fg: #b9b9b9;
+  --st-unknown-bg: #ffffff;  --st-unknown-fg: #6f6f6f;
+
+  /* 선 */
+  --line-w: 1.6px;
+  --line-w-strong: 2.5px;
+  --line-sure: solid;
+  --line-guess: dotted;
+  --line-missing: dashed;
+  --radius-box: 4px;
+  --radius-panel: 8px;
+
+  /* 글꼴 */
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --fs-base: 13px;
+  --fs-box: 12.5px;
+  --fs-small: 10.5px;
+  --fs-h1: 40px;
+  --fs-h2: 30px;
+  --fs-h3: 17px;
+
+  /* 간격 */
+  --gap-plate: 64px;
+  --pad-main: 44px 48px 80px;
+  --max-w: 1560px;
+}
