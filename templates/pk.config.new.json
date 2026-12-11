@@ -1,0 +1,11 @@
+{
+  "name": "새 프로젝트",
+  "data": "board.json",
+  "out": "pk-out",
+  "refresh": 60,
+  "vocab": {},
+  "theme": { "tokens": {} },
+  "private": { "keys": ["people", "tasks", "feed", "author", "email", "phone"], "pages": [] },
+  "public_gate": { "allow_hosts": [], "allow_emails": [], "extra_patterns": [] },
+  "deploy": { "command": "", "match": [] }
+}

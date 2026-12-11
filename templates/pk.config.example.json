@@ -1,0 +1,29 @@
+{
+  "name": "도서 대출 서비스",
+  "data": "board.json",
+  "out": "pk-out",
+  "refresh": 60,
+  "vocab": {
+    "states": {
+      "merged": { "label": "본선에 합쳐짐", "look": "dark" },
+      "code": { "label": "코드 있음", "look": "plain" }
+    },
+    "stages": ["조사", "기획", "설계", "구현", "검증", "공개"]
+  },
+  "theme": {
+    "tokens": { "--panel": "#e9f1e6" }
+  },
+  "private": {
+    "keys": ["people", "tasks", "feed", "author", "email", "phone"],
+    "pages": ["team"]
+  },
+  "public_gate": {
+    "allow_hosts": ["docs.example.org", "git.example.org"],
+    "allow_emails": [],
+    "extra_patterns": []
+  },
+  "deploy": {
+    "command": "",
+    "match": []
+  }
+}

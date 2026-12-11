@@ -1,0 +1,177 @@
+{
+  "project": {
+    "name": "도서 대출 서비스",
+    "eyebrow": "예시 프로젝트",
+    "tagline": "동네 작은 도서관 세 곳의 대출·반납·예약을 한 곳에서",
+    "period": { "start": "2026-03-02", "end": "2026-03-27" },
+    "version": "0.3.0"
+  },
+  "registry": {
+    "questions": [
+      { "id": "Q-1", "title": "연체료를 받을까", "draft": "첫 달은 받지 않고 알림만", "src": "회의 기록 03-04 [12:40]", "urgent": true },
+      { "id": "Q-2", "title": "예약 대기 순번 공개", "draft": "본인 순번만 보여 준다", "src": { "text": "기획 문서 2.3", "href": "https://docs.example.org/plan#2-3" } },
+      { "id": "Q-3", "title": "도서관 간 상호대차", "draft": "2차 범위로 미룸", "src": "회의 기록 03-06 [05:10]" },
+      { "id": "Q-4", "title": "내부 메모", "draft": "공개 판에 나가면 안 되는 미결정", "src": "운영 노트", "private": true }
+    ],
+    "decisions": [
+      { "id": "D-1", "title": "회원 인증은 도서관 카드 번호로", "state": "확정", "date": "2026-03-03", "src": "회의 기록 03-03 [08:15]" },
+      { "id": "D-2", "title": "앱보다 웹 먼저", "state": "확정", "date": "2026-03-04", "src": "회의 기록 03-04 [02:30]" }
+    ]
+  },
+  "pages": [
+    {
+      "id": "index",
+      "title": "도서 대출 서비스 작전판",
+      "groups": [
+        { "id": "whole", "name": "전체", "sub": "한 장으로 보기", "tone": "a" },
+        { "id": "work", "name": "일", "sub": "누가 어디에 있나", "tone": "b" },
+        { "id": "common", "name": "공통", "sub": "정할 것과 기록", "tone": "c" }
+      ],
+      "links": [{ "text": "대출 흐름 자세히", "href": "flow.html", "group": "whole" }],
+      "blocks": [
+        {
+          "type": "layer-map", "id": "overview", "group": "whole", "kind": "전체", "layer": "L0",
+          "title": "서비스 전체 그림",
+          "scope": "이번 달은 대출·반납·예약까지. 상호대차와 앱은 다음 달.",
+          "floors": [
+            {
+              "title": "도서 대출 서비스",
+              "left": { "name": "회원", "sub": "도서관 카드가 있는 주민", "out": "검색 · 대출 · 예약", "in": "반납 알림 · 연체 안내" },
+              "right": { "name": "사서", "sub": "도서관 세 곳", "out": "책 등록 · 대출 처리", "in": "통계" },
+              "top": [
+                { "label": "기획", "range": "1–2", "rows": [{ "actor": "기획", "who": "김하나", "cards": [{ "title": "연체료 정책", "state": "gate", "src": "회의 기록 03-04 [12:40]", "next": "#gates" }] }] },
+                { "label": "설계", "range": "2–3", "rows": [{ "actor": "설계", "who": "박두리", "cards": [{ "title": "예약 순번 규칙", "state": "now", "src": "회의 기록 03-05 [03:00]" }] }] }
+              ],
+              "steps": {
+                "label": "회원이 쓰는 흐름 · 어디까지 만들어졌나",
+                "axis": "이용 순서 →",
+                "items": [
+                  { "title": "가입", "state": "merged", "sub": "카드 번호" },
+                  { "title": "검색", "state": "code", "sub": "제목·저자" },
+                  { "title": "대출", "state": "code" },
+                  { "title": "예약", "state": "schema", "gate": true, "sub": "순번" },
+                  { "title": "반납", "state": "none" },
+                  { "title": "연체", "state": "none", "gate": true }
+                ]
+              },
+              "bottom": [
+                { "label": "서버", "rows": [{ "actor": "서버", "who": "이세나", "cards": [{ "title": "대출 API", "state": "now", "src": "library-api main 3f2a91c", "next": "flow.html#loan" }] }], "docs": ["API 명세"] },
+                { "label": "화면", "rows": [{ "actor": "웹", "who": "최네오", "cards": [{ "title": "검색 화면", "state": "now", "confidence": "추정" }] }] }
+              ]
+            }
+          ],
+          "caption": "가운데 판이 서비스, 위가 기획·설계, 아래가 만드는 쪽입니다. 붉은 띠는 결정이 걸린 단계입니다."
+        },
+        {
+          "type": "swimlane", "id": "work-map", "group": "work", "kind": "판 1", "layer": "L1",
+          "title": "작업 지도 · 누가 어디에 있나",
+          "lanes": [
+            { "name": "기획", "who": "김하나", "cards": [
+              { "stage": 0, "title": "도서관 세 곳 인터뷰", "state": "done", "date": "03-02", "src": "회의 기록 03-02 [00:40]" },
+              { "stage": 1, "title": "범위: 대출·반납·예약", "state": "done", "src": "회의 기록 03-03 [10:05]" },
+              { "stage": 1, "title": "연체료 정책", "state": "gate", "src": "회의 기록 03-04 [12:40]", "note": "Q-1" }
+            ] },
+            { "name": "설계", "who": "박두리", "cards": [
+              { "stage": 2, "title": "대출 상태 모델", "state": "done", "src": "library-api main 3f2a91c" },
+              { "stage": 2, "title": "예약 순번 규칙", "state": "now", "src": "회의 기록 03-05 [03:00]" }
+            ] },
+            { "name": "서버", "who": "이세나", "link": "https://git.example.org/library-api", "cards": [
+              { "stage": 3, "title": "대출 API", "state": "now", "src": "library-api main 3f2a91c", "link": "https://git.example.org/library-api/commit/3f2a91c" },
+              { "stage": 4, "title": "대출 시험", "state": "todo" }
+            ] },
+            { "name": "웹", "who": "최네오", "cards": [
+              { "stage": 3, "title": "검색 화면", "state": "now", "confidence": "추정", "note": "커밋은 없고 말로만 들음" },
+              { "stage": 5, "title": "공개", "state": "todo" }
+            ] }
+          ],
+          "caption": "행은 담당, 열은 일의 단계입니다. 검은 칸이 지금 여기, 붉은 칸이 결정이 필요한 곳입니다."
+        },
+        {
+          "type": "gates", "id": "gates", "group": "common", "kind": "판 2", "title": "정해야 할 것과 정해진 것",
+          "caption": "붉은 번호는 다음 단계로 넘어가는 데 걸린 항목입니다."
+        },
+        {
+          "type": "timeline", "id": "log", "group": "common", "kind": "판 3", "title": "기록",
+          "items": [
+            { "date": "03-02", "title": "시작", "text": "도서관 세 곳과 첫 회의", "src": "회의 기록 03-02 [00:00]" },
+            { "date": "03-04", "title": "웹 먼저로 결정", "state": "done", "src": "회의 기록 03-04 [02:30]" },
+            { "date": "03-06", "title": "대출 API 첫 병합", "state": "merged", "src": "library-api main 3f2a91c" }
+          ]
+        },
+        {
+          "type": "columns", "group": "common", "kind": "판 4", "title": "자료",
+          "blocks": [
+            { "type": "table", "title": "저장소", "columns": [{ "key": "name", "label": "이름", "look": "bold" }, { "key": "state", "label": "상태", "look": "state" }, { "key": "note", "label": "메모", "look": "muted" }],
+              "rows": [{ "name": "library-api", "state": "code", "note": "Spring" }, { "name": "library-web", "state": "schema", "note": "화면 뼈대" }] },
+            { "type": "list", "title": "자료가 들어오는 길", "items": [{ "text": "회의 기록", "sub": "주 2회" }, { "text": "저장소 커밋", "sub": "매일" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "대출 한 건이 지나가는 길",
+      "eyebrow": "도서 대출 서비스 · 흐름",
+      "links": [{ "text": "작전판으로", "href": "index.html" }],
+      "blocks": [
+        {
+          "type": "stages", "id": "loan", "kind": "L2", "layer": "L2", "title": "한눈에 · 단계별로",
+          "lead": "가입부터 연체까지 여섯 단계입니다. 칩을 누르면 아래 줄로 갑니다.",
+          "columns": [{ "key": "plan", "label": "기획" }, { "key": "code", "label": "코드" }],
+          "count_note": "반납과 연체는 아직 없습니다.",
+          "items": [
+            { "n": 1, "name": "가입", "state": "merged", "cells": { "plan": "도서관 카드 번호로 가입", "code": "가입·로그인 있음" }, "src": "library-api main 3f2a91c" },
+            { "n": 2, "name": "검색", "state": "code", "cells": { "plan": "제목·저자·분류", "code": "제목만" } },
+            { "n": 3, "name": "대출", "state": "code", "cells": { "plan": "한 번에 5권", "code": "권수 제한 없음" }, "next": "권수 제한 넣기" },
+            { "n": 4, "name": "예약", "state": "schema", "gates": ["Q-2"], "cells": { "plan": "순번제", "code": "표만 있음" } },
+            { "n": 5, "name": "반납", "state": "none", "cells": { "plan": "무인 반납함 포함", "code": "" } },
+            { "n": 6, "name": "연체", "state": "none", "gates": ["Q-1"], "cells": { "plan": "알림 먼저", "code": "" } }
+          ]
+        },
+        {
+          "type": "diagrams", "id": "pics", "kind": "L3", "layer": "L3", "title": "그림으로 보기",
+          "items": [
+            { "id": "uc", "title": "① 누가 무엇을 하나", "tag": "확인", "note": "역할 이름만 붙이면 색은 엔진이 칠한다.",
+              "src": "flowchart LR\n  M([회원]):::actor --> S[검색]:::have --> L[대출]:::have --> R[예약]:::schema\n  L --> B[반납]:::none --> O[연체]:::gate\n  A([사서]):::actor --> L\n  N[알림 서비스]:::ext -.-> O\n  R -.-> X[상호대차]:::guess" },
+            { "id": "seq", "title": "② 대출 한 건", "tag": "설계 초안",
+              "src": "sequenceDiagram\n  actor 회원\n  participant 웹\n  participant 서버\n  회원->>웹: 대출 누름\n  웹->>서버: POST /loans\n  서버-->>웹: 대출 번호\n  Note over 서버: 권수 제한은 아직 없음\n  웹-->>회원: 반납일 안내" },
+            { "id": "st", "title": "③ 대출 상태",
+              "src": "stateDiagram-v2\n  [*] --> 대출중\n  대출중 --> 반납됨\n  대출중 --> 연체\n  연체 --> 반납됨\n  반납됨 --> [*]" },
+            { "id": "erd", "title": "④ 저장하는 것",
+              "src": "erDiagram\n  MEMBER ||--o{ LOAN : borrows\n  BOOK ||--o{ LOAN : lent\n  BOOK ||--o{ HOLD : reserved\n  MEMBER ||--o{ HOLD : places\n  MEMBER { string card_no }\n  BOOK { string isbn }\n  LOAN { date due }" }
+          ]
+        },
+        {
+          "type": "compare", "id": "cmp", "kind": "L3", "title": "다른 도서관과 맞춰 보기",
+          "columns": ["항목", "다른 도서관", "우리 계획"],
+          "rows": [
+            { "head": "대출 권수", "sub": "1인", "cells": ["10권", "5권"], "tones": ["", "cream"] },
+            { "head": "연체료", "cells": ["하루 100원", "알림만 (Q-1)"] }
+          ]
+        },
+        {
+          "type": "cards", "id": "rules", "kind": "원칙", "title": "설계 원칙",
+          "items": [
+            { "title": "상태를 나눈다", "text": "대출·예약·연체를 한 칸에 담지 않는다.", "src": "회의 기록 03-05 [07:10]" },
+            { "title": "기록은 지우지 않는다", "text": "반납도 새 줄로 남긴다.", "confidence": "추정" }
+          ]
+        },
+        {
+          "type": "live", "id": "now", "kind": "실시간", "title": "저장소의 지금", "public": true,
+          "url": "live.json", "interval": 60, "list": "commits", "fields": { "title": "branch", "sub": "text", "at": "at" },
+          "basis": { "field": "sha", "value": "3f2a91c", "label": "이 판" }
+        },
+        { "type": "note", "plate": false, "text": "이 페이지는 예시입니다. 실시간 칸은 live.json 을 같은 폴더에 두면 채워집니다." }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "사람별 할 일 (비공개)",
+      "public": false,
+      "blocks": [
+        { "type": "table", "title": "할 일", "columns": [{ "key": "who", "label": "담당" }, { "key": "what", "label": "할 일" }],
+          "rows": [{ "who": "이세나", "what": "권수 제한" }] }
+      ]
+    }
+  ]
+}

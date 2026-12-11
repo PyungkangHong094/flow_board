@@ -1,0 +1,21 @@
+{
+  "project": { "name": "새 프로젝트", "tagline": "한 줄 설명" },
+  "registry": { "questions": [], "decisions": [] },
+  "pages": [
+    {
+      "id": "index",
+      "title": "새 프로젝트 작전판",
+      "blocks": [
+        {
+          "type": "layer-map", "id": "overview", "kind": "L0", "layer": "L0", "title": "전체 그림",
+          "floors": [{ "title": "새 프로젝트", "left": { "name": "쓰는 사람" }, "right": { "name": "바깥" },
+            "steps": { "label": "흐름", "items": [{ "title": "1단계", "state": "unknown" }] } }]
+        },
+        {
+          "type": "swimlane", "id": "work", "kind": "L1", "layer": "L1", "title": "누가 어디에 있나",
+          "lanes": [{ "name": "트랙 1", "who": "", "cards": [{ "stage": 0, "title": "첫 일", "state": "todo", "confidence": "추정" }] }]
+        }
+      ]
+    }
+  ]
+}
