@@ -138,7 +138,8 @@
         "links": { "type": "object", "properties": { "label": { "type": "string" }, "items": { "type": "array", "items": { "type": "object", "required": ["from", "to", "text"] } } } },
         "note": { "type": "string" },
         "src": { "$ref": "#/$defs/src" },
-        "tone": { "type": "string" }
+        "tone": { "type": "string" },
+        "core": { "type": "boolean" }
       }
     },
     "block": {

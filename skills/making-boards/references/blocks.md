@@ -26,7 +26,7 @@
 ## 블록별 칸
 
 ### layer-map
-`floors[]` — 층마다 `title`(가운데 판), `heading`(층 이름 띠), `left`/`right`(`{name, sub, out, in}` 양옆 사람과 오가는 것), `top`/`bottom`(덩어리 패널 `{label, range, rows:[{actor, who, cards[]}], docs[]}`), `steps`(`{label, axis, items:[{title, state, sub, gate}]}` 가운데 흐름 띠, `gate:true` 면 붉은 띠), `columns`(`[{label, tone, items[]}]` 두 갈래 칸)+`hand`(갈래 사이 글), `chips`(`{label, items[]}`), `links`(`{label, items:[{from,to,text}]}` 이 층 위에 붙는 층 사이 연결 쪽지), `note`, `src`, `tone`. 맨 위에 `scope` 한 줄.
+`floors[]` — 층마다 `title`(가운데 판), `heading`(층 이름 띠), `left`/`right`(`{name, sub, out, in}` 양옆 사람과 오가는 것), `top`/`bottom`(덩어리 패널 `{label, range, rows:[{actor, who, cards[]}], docs[]}`), `steps`(`{label, axis, items:[{title, state, sub, gate}]}` 가운데 흐름 띠, `gate:true` 면 붉은 띠), `columns`(`[{label, tone, items[]}]` 두 갈래 칸)+`hand`(갈래 사이 글), `chips`(`{label, items[]}`), `links`(`{label, items:[{from,to,text}]}` 이 층 위에 붙는 층 사이 연결 쪽지), `note`, `src`, `tone`, `core:false`(가운데 판 안에 위·아래 덩어리 이름 상자를 그리지 않음). 맨 위에 `scope` 한 줄.
 패널의 카드는 **설계자가 고른 것만**(보통 지금·관문 1~3개). 전부 넣지 않는다.
 
 ### swimlane

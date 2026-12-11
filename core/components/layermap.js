@@ -19,7 +19,7 @@ PK.B["layer-map"] = (d, b) => {
   };
   const floor = f => {
     const top = f.top || [], bottom = f.bottom || [], cols = Math.max(top.length, bottom.length, 1);
-    const blocks = list => list.length ? `<div class="ov-blocks" style="grid-template-columns:repeat(${list.length},1fr)">${list.map(p => `<span class="box now lk-dark">${e(p.label)}</span>`).join("")}</div>` : "";
+    const blocks = list => list.length && f.core !== false ? `<div class="ov-blocks" style="grid-template-columns:repeat(${list.length},1fr)">${list.map(p => `<span class="box now lk-dark">${e(p.label)}</span>`).join("")}</div>` : "";
     const columns = (f.columns || []).length ? `<div class="ov-two" style="grid-template-columns:${f.columns.map(() => "1fr").join(" auto ")}">${f.columns.map(c => `<div class="ov-lay tone-${e(c.tone || "plain")}"><b>${e(c.label)}</b>${c.items.map(x => `<span class="box">${e(x)}</span>`).join("")}</div>`).join(`<div class="ov-hand">${e(f.hand || "→")}</div>`)}</div>` : "";
     const chips = f.chips ? `<div class="ov-life"><div class="lbl">${e(f.chips.label || "")}</div><div class="ov-asks">${(f.chips.items || []).map(x => `<span class="box">${e(x)}</span>`).join("")}</div></div>` : "";
     const links = f.links ? `<div class="ov-link"><div class="lbl">${e(f.links.label || "층 사이 연결")}</div>${(f.links.items || []).map(k => `<div class="lk"><b>${e(k.from)} → ${e(k.to)}</b>${e(k.text)}</div>`).join("")}</div>` : "";

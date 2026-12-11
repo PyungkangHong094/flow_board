@@ -23,6 +23,8 @@ PK.diaBox = (x, kindTag) => {
 PK.drawDiagrams = async () => {
   const list = PK.diagramQueue.splice(0);
   if (!PK.initMermaid()) { list.forEach(x => { const el = PK.$("c-" + x.id); if (el) el.innerHTML = `<div class="err">그림 도구(Mermaid)를 불러오지 못했습니다. 원문:\n${PK.esc(x.src)}</div>`; }); return; }
+  // 글꼴이 다 온 뒤에 그려야 글 폭을 바르게 잰다(먼저 그리면 상자 안 글이 잘린다)
+  if (document.fonts) { try { await document.fonts.load('600 14px "Pretendard Variable"', "가나다ABC"); await document.fonts.ready; } catch (e) {} }
   for (const x of list) {
     const el = PK.$("c-" + x.id); if (!el) continue;
     try { el.innerHTML = (await mermaid.render("m-" + x.id + "-" + Date.now(), x.src)).svg; }

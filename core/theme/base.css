@@ -146,6 +146,7 @@ details.fold[open] > summary h3::after { content: "접기 ▴"; }
 table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 table.t th { text-align: left; font-size: 11.5px; color: var(--sub); font-weight: 600; padding: 4px 8px; border-bottom: var(--line-w) solid var(--ink); white-space: nowrap; }
 table.t td { padding: 6px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+table.t td .box { white-space: nowrap; }
 table.t td.y { background: var(--panel); font-weight: 700; } table.t td.n { color: var(--gate); font-weight: 700; } table.t td.p { background: var(--cream); }
 
 /* ── 흐름판 부품 (단계·그림·카드) ── */
