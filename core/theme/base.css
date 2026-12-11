@@ -185,7 +185,9 @@ table.t td.y { background: var(--panel); font-weight: 700; } table.t td.n { colo
 .kind.draft { border-style: var(--line-guess); }
 /* 카드 묶음 */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
-.card { border: var(--line-w) solid var(--ink); border-radius: var(--radius-panel); padding: 12px 14px; background: #fff; min-width: 0; }
+.card { border: var(--line-w) solid var(--ink); border-radius: var(--radius-panel); padding: 12px 14px; min-width: 0; }
+.card:not([class*="lk-"]):not([class*="tone-"]) { background: #fff; }
+.card.lk-dark p, .card.lk-gate p, .card.lk-dark .src, .card.lk-gate .src { color: inherit; }
 .card h3 { margin: 0 0 4px; font-size: 14.5px; }
 .card p { margin: 0; color: #333; }
 .card.guess { border-style: var(--line-guess); }

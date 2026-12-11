@@ -48,7 +48,7 @@
 `columns[]`(`{key, label, look}`; look: `state` 상태 상자, `yn` 있음/없음 칠, `id` 번호 상자, `src` 출처 꼬리표, `bold`, `muted`), `rows[]`(행마다 `note` 를 주면 말풍선), `fold:true`(+`fold_title`) 접어 두기.
 
 ### cards
-`items[]`(`{title, text, src, state, tag, confidence}`).
+`items[]`(`{title, text, src, state, tag, confidence}`). `state` 를 주면 카드 바탕이 그 상태 모양이 된다(예: `gate` 는 붉은 카드).
 
 ### compare
 `columns[]`(머리 열 이름 + 비교 열 이름들), `rows[]`(`{head, sub, cells[], tones[]}`).

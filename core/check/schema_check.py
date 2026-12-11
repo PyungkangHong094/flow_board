@@ -223,6 +223,8 @@ def lint(b, vocab=None):
                 for s in blk.get("states", []):
                     state_ok(s, where)
     for q in reg.get("questions", []):
+        if len(q.get("title", "")) > 28:
+            warn("글자", f"registry.questions {q.get('id')}", f"미결정 제목 {len(q['title'])}자 (권장 28자 이하): {q['title'][:30]}")
         if not q.get("src"):
             warn("출처", f"registry.questions {q.get('id')}", "미결정에 출처 없음")
 

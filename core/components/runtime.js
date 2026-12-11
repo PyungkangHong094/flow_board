@@ -16,7 +16,7 @@
     const age = d.generated_at ? Math.round((Date.now() - PK.toDate(d.generated_at).getTime()) / 60000) : 0;
     PK.$("eyebrow").innerHTML = `${e(pg.eyebrow || p.eyebrow || p.name)}${p.tagline ? ` · <span>${e(p.tagline)}</span>` : ""}`;
     PK.$("title").textContent = pg.title;
-    PK.$("meta").innerHTML = [p.version ? `<b>v${e(p.version)}</b>` : "", period.replace(/^ · /, ""), day.replace(/^ · /, ""), `판 ${pg.blocks.filter(b => b.plate !== false).length}장`].filter(Boolean).join(" · ") + ` <span class="live ${age > 90 ? "stale" : ""}"><i></i>${e(d.generated_at || "")} 생성 (${PK.ago(d.generated_at)})</span>`;
+    PK.$("meta").innerHTML = [p.version ? `<b>${/^\d/.test(p.version) ? "v" : ""}${e(p.version)}</b>` : "", period.replace(/^ · /, ""), day.replace(/^ · /, ""), `판 ${pg.blocks.filter(b => b.plate !== false).length}장`].filter(Boolean).join(" · ") + ` <span class="live ${age > 90 ? "stale" : ""}"><i></i>${e(d.generated_at || "")} 생성 (${PK.ago(d.generated_at)})</span>`;
   }
 
   function toc(pg, plates) {

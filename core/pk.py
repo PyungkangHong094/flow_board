@@ -23,7 +23,7 @@ def opt(argv, name, default=None):
 
 
 def cmd_init(argv):
-    if not argv:
+    if not argv or argv[0].startswith("-"):
         print("사용: pk.py init <폴더>")
         return 2
     d = Path(argv[0])
@@ -83,6 +83,9 @@ def main(argv):
         print(__doc__)
         return 0
     c, rest = argv[0], argv[1:]
+    if c in ("init", "check") and any(x in ("-h", "--help") for x in rest):
+        print(__doc__)
+        return 0
     if c == "init":
         return cmd_init(rest)
     if c == "scan":
