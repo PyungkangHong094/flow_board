@@ -1,0 +1,17 @@
+{
+  "description": "pk 공개 관문 — pk.config.json 의 배포 명령이 실행되기 전에 공개 데이터를 검사하고, 비밀값·연락처·서버 주소·비공개 칸이 있으면 막는다",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/public_gate.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
